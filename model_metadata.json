@@ -1,0 +1,115 @@
+{
+    "age_group": {
+        "type": "categorical",
+        "options": [
+            "01-04 years",
+            "05-09 years",
+            "10-14 years",
+            "15-19 years",
+            "20-24 years",
+            "25-29 years",
+            "30-34 years",
+            "35-39 years",
+            "40-44 years",
+            "45-49 years",
+            "50-54 years",
+            "55-59 years",
+            "60-64 years",
+            "65-69 years",
+            "70-74 years",
+            "75-79 years",
+            "80-84 years",
+            "85-89 years",
+            "90+ years"
+        ],
+        "note": "encoded as position in this list (0-18)"
+    },
+    "Sex": {
+        "type": "categorical",
+        "options": [
+            "Female",
+            "Male"
+        ],
+        "note": "Female=0, Male=1"
+    },
+    "chemo": {
+        "type": "categorical",
+        "options": [
+            "No/Unknown",
+            "Yes"
+        ],
+        "note": "No/Unknown=0, Yes=1"
+    },
+    "race": {
+        "type": "categorical",
+        "options": [
+            "White",
+            "Black",
+            "Asian or Pacific Islander",
+            "American Indian/Alaska Native"
+        ],
+        "note": "one-hot, reference = American Indian/Alaska Native"
+    },
+    "Radiation recode": {
+        "type": "categorical",
+        "options": [
+            "None/Unknown",
+            "Beam radiation",
+            "Recommended, unknown if administered",
+            "Refused (1988+)",
+            "Radiation, NOS  method or source not specified",
+            "Combination of beam with implants or isotopes",
+            "Radioactive implants (includes brachytherapy) (1988+)",
+            "Radioisotopes (1988+)"
+        ],
+        "note": "one-hot, reference = Beam radiation"
+    },
+    "ajcc_stage": {
+        "type": "categorical",
+        "options": [
+            "I",
+            "II",
+            "III",
+            "IV"
+        ],
+        "note": "encoded 1-4"
+    },
+    "has_B_symptom": {
+        "type": "categorical",
+        "options": [
+            0,
+            1
+        ]
+    },
+    "site_group": {
+        "type": "categorical",
+        "options": [
+            "Lymph_Nodes",
+            "Other_Sites"
+        ]
+    },
+    "Histologic Type ICD-O-3": {
+        "type": "categorical",
+        "options": [
+            "9650",
+            "9651",
+            "9652",
+            "9653",
+            "9654",
+            "9655",
+            "9659",
+            "9661",
+            "9662",
+            "9663",
+            "9664",
+            "9665",
+            "9667"
+        ]
+    },
+    "Year of diagnosis": {
+        "type": "numeric",
+        "min": 2000,
+        "max": 2023,
+        "default": 2011
+    }
+}

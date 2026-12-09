@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HL Risk Predictor</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="chart.umd.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- =================== SIDEBAR =================== -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo-mark" src="logo.svg" alt="RiskSense logo">
+      <div>
+        <div class="logo-name">Hodgkin Lymphoma</div>
+        <div class="logo-sub">data analysis & AI</div>
+      </div>
+    </div>
+
+    <p class="nav-title">Workspace</p>
+    <p class="nav-group">Overview</p>
+    <a class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard</a>
+    <a class="nav-item" data-page="story">
+      <svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1 0-4h14"/></svg>
+      Data Story</a>
+
+    <p class="nav-group">Analysis</p>
+    <a class="nav-item" data-page="predict">
+      <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Risk Prediction</a>
+    <a class="nav-item" data-page="insights">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16V10M12 16V6M17 16v-4"/></svg>
+      Patient Insights</a>
+    <a class="nav-item" data-page="models">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg>
+      Model Performance</a>
+    <a class="nav-item" data-page="about">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      About Project</a>
+
+    <div class="sidebar-bottom">
+      <div class="help">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+        <div><b>Educational use</b><span>Not medical advice</span></div>
+      </div>
+      <div class="team">
+        <div class="avatar">D</div>
+        <div><b>DEPI Team</b><span>Final Project</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =================== MAIN =================== -->
+  <div class="main">
+
+    <!-- top bar -->
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>›</span> <b id="crumb">Dashboard</b></div>
+      <div class="topbar-right">
+        <span class="status"><i id="status-dot"></i><span id="status-text">Connecting…</span></span>
+        <div class="avatar small">DT</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- =========== PAGE: DASHBOARD =========== -->
+      <section class="page active" id="page-dashboard">
+        <p class="eyebrow">Overview / Patient registry</p>
+        <div class="page-head">
+          <div>
+            <h1>Executive Dashboard</h1>
+            <p class="sub">A consolidated view of the SEER Hodgkin lymphoma patients and our risk model.</p>
+          </div>
+          <button class="btn-ghost" data-go="predict">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> New prediction</button>
+        </div>
+
+        <div class="glance">
+          <div class="glance-icon"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+          <div><b>Your data at a glance</b><span id="glance-text">Loading SEER records…</span></div>
+          <span class="live"><i></i>LIVE MODEL</span>
+        </div>
+
+        <h2>Patient Overview</h2>
+        <p class="sub small">Key indicators from the cleaned SEER dataset</p>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-top"><span>Total Patients</span><em class="ic blue"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></em></div>
+            <strong id="kpi-total">–</strong><small>Diagnosed 2000–2023</small></div>
+          <div class="kpi"><div class="kpi-top"><span>Alive Patients</span><em class="ic teal"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></em></div>
+            <strong id="kpi-alive">–</strong><small id="kpi-alive-pct">Vital status: alive</small></div>
+          <div class="kpi"><div class="kpi-top"><span>High-Risk Patients</span><em class="ic red"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></em></div>
+            <strong id="kpi-high">–</strong><small>Died of Hodgkin lymphoma</small></div>
+          <div class="kpi"><div class="kpi-top"><span>Average Survival</span><em class="ic orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></em></div>
+            <strong id="kpi-survival">–</strong><small>Months of follow-up</small></div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-head"><div><h3>Diagnoses Over Time</h3><p>Patients diagnosed per year</p></div><span class="legend"><i></i>Patients</span></div>
+            <canvas id="chart-year" height="120"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Platform Overview</h3><p>System readiness</p></div><span class="pill">READY</span></div>
+            <ul class="checklist">
+              <li><span>Patient dataset</span><b class="ok" id="chk-data">–</b></li>
+              <li><span>Risk model</span><b class="ok" id="chk-model">–</b></li>
+              <li><span>Model accuracy</span><b id="chk-acc">–</b></li>
+              <li><span>High-risk recall</span><b id="chk-recall">–</b></li>
+              <li><span>Balanced accuracy</span><b id="chk-bal">–</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><div><h3>Risk Level Distribution</h3><p>Target variable used for training</p></div></div><div class="chart-box"><canvas id="chart-risk"></canvas></div></div>
+          <div class="card"><div class="card-head"><div><h3>AJCC Stage</h3><p>Patients per cancer stage</p></div></div><div class="chart-box"><canvas id="chart-stage"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- =========== PAGE: DATA STORY =========== -->
+      <section class="page" id="page-story">
+        <div class="hero">
+          <p class="eyebrow">A data story</p>
+          <h1>Behind <span id="st-total">…</span> patient records</h1>
+          <p>Every question you might ask, answered with the data.</p>
+        </div>
+        <nav id="story-nav" class="story-nav"></nav>
+        <div id="story-body"><p class="sub">Loading the story…</p></div>
+        <div class="card body">
+          <h3>Limits of this story</h3>
+          <p class="warning">These are associations in registry data, not proof of cause. Recent diagnoses cannot reach 60 months of follow-up. This is not medical advice.</p>
+        </div>
+      </section>
+
+      <!-- =========== PAGE: PREDICT =========== -->
+      <section class="page" id="page-predict">
+        <p class="eyebrow">Analysis / Machine learning</p>
+        <h1>Risk Prediction</h1>
+        <p class="sub">Enter the patient's details and the Random Forest model estimates the risk level.</p>
+
+        <div class="grid-3-2">
+          <form id="predict-form" class="card form">
+            <h4>Demographics</h4>
+            <div class="row">
+              <label>Age group <select name="age_group" id="age_group"></select></label>
+              <label>Sex <select name="sex" id="sex"></select></label>
+            </div>
+            <div class="row">
+              <label>Race <select name="race" id="race"></select></label>
+              <label>Year of diagnosis <input type="number" name="year" id="year"></label>
+            </div>
+            <h4>Clinical</h4>
+            <div class="row">
+              <label>AJCC stage <select name="stage" id="stage"></select></label>
+              <label>Primary site <select name="site" id="site"></select></label>
+            </div>
+            <label>Histologic type <select name="histology" id="histology"></select></label>
+            <label class="check"><input type="checkbox" id="b_symptoms"> B symptoms (fever, night sweats, weight loss)</label>
+            <h4>Treatment</h4>
+            <div class="row">
+              <label>Chemotherapy <select name="chemo" id="chemo"></select></label>
+              <label>Radiation <select name="radiation" id="radiation"></select></label>
+            </div>
+            <button class="btn-primary" id="predict-btn" type="submit">Predict risk</button>
+          </form>
+
+          <div class="card result">
+            <div id="result-empty" class="empty">
+              <div class="glance-icon big"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+              <p>Fill in the form and press <b>Predict risk</b>.</p>
+            </div>
+            <div id="result" class="hidden">
+              <p class="label">Predicted risk level</p>
+              <div id="risk-badge" class="risk">–</div>
+              <p class="label">Model confidence</p>
+              <div id="prob-bars"></div>
+              <p class="note" id="risk-text"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========== PAGE: INSIGHTS =========== -->
+      <section class="page" id="page-insights">
+        <p class="eyebrow">Analysis / Exploratory data</p>
+        <h1>Patient Insights</h1>
+        <p class="sub">How age relates to the number of patients and to risk.</p>
+        <div class="card"><div class="card-head"><div><h3>Patients by Age Group</h3><p>Peak in young adults (20–29)</p></div></div><canvas id="chart-age" height="90"></canvas></div>
+        <div class="card"><div class="card-head"><div><h3>% High Risk by Age Group</h3><p>Share of patients who died of Hodgkin lymphoma</p></div></div><canvas id="chart-highrisk" height="90"></canvas></div>
+      </section>
+      <!-- =========== PAGE: MODELS =========== -->
+      <section class="page" id="page-models">
+        <p class="eyebrow">Analysis / Evaluation</p>
+        <h1>Model Performance</h1>
+        <p class="sub">Notebook results (same train/test split for every model).</p>
+        <div class="card">
+          <table>
+            <thead><tr><th>Model</th><th>Accuracy</th><th>Balanced acc.</th><th>Macro F1</th><th>High-risk recall</th><th>Macro AUC</th></tr></thead>
+            <tbody>
+              <tr><td>Logistic Regression</td><td>67.5%</td><td>67.7%</td><td>63.2%</td><td>60.6%</td><td>0.843</td></tr>
+              <tr class="hl"><td>Random Forest <span class="tag">IN APP</span></td><td>76.7%</td><td>73.0%</td><td>71.6%</td><td>66.4%</td><td>0.881</td></tr>
+              <tr><td>HistGradientBoosting</td><td>76.2%</td><td>72.9%</td><td>71.2%</td><td><b>67.0%</b></td><td>0.880</td></tr>
+              <tr><td>XGBoost</td><td><b>81.2%</b></td><td>69.0%</td><td><b>72.0%</b></td><td>39.1%</td><td><b>0.886</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card"><div class="card-head"><div><h3>Why Random Forest?</h3><p>Accuracy isn't everything</p></div></div>
+          <p class="body">XGBoost has the highest accuracy, but it catches only 39% of high-risk patients. Random Forest keeps strong
+            accuracy while catching about two-thirds of high-risk patients, so it's the better fit for a risk tool.</p></div>
+      </section>
+
+      <!-- =========== PAGE: ABOUT =========== -->
+            <section class="page" id="page-about">
+        <p class="eyebrow">Project</p>
+        <h1>About This Project</h1>
+
+        <div class="card body">
+          <h3>Behind every record, there is a person</h3>
+          <p>Hodgkin lymphoma is a cancer of the lymphatic system, the network that helps our body fight infection.
+             It often appears in young adults, at a time when life is just beginning: studies, first jobs, new families and big dreams.</p>
+          <p>It may start quietly, as a painless swelling in the neck, armpit or groin, sometimes with fever,
+             night sweats or unexplained weight loss.</p>
+          <p><b>The hopeful truth:</b> Hodgkin lymphoma is one of the most treatable cancers, especially with timely diagnosis and proper care.</p>
+        </div>
+
+        <div class="card body">
+          <h3>Why we built RiskSense</h3>
+          <p>We studied 49,280 patient records from the SEER registry to turn data into understanding.
+             Each row is more than a number: it is a journey, a family and a fight.</p>
+          <p>Our goal is to show how data science can help us ask better questions about risk and survival.</p>
+          <p><b>Data cannot replace a doctor, but it can help us see more clearly.</b></p>
+        </div>
+
+        <div class="card body">
+          <h3>How risk is defined</h3>
+          <p><b>High</b> = died of Hodgkin lymphoma · <b>Low</b> = survived 60+ months without dying of it · <b>Medium</b> = everything in between.</p>
+          <p class="warning">⚠️ Educational project only. Predictions are statistical estimates, not a medical diagnosis or advice.
+             If you notice persistent symptoms, please see a doctor.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
